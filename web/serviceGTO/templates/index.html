@@ -95,6 +95,15 @@
                 <a href="#rating" class="nav-link">Рейтинг</a>
                 <a href="#events" class="nav-link">Мероприятия</a>
                 <a href="#contact" class="nav-link">Контакты</a>
+                <div class="flex items-center space-x-4">
+                {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="...">Личный кабинет</a>
+                <a href="{% url 'logout' %}" class="...">Выйти</a>
+                {% else %}
+                <a href="{% url 'login' %}" class="...">Войти</a>
+                <a href="{% url 'register' %}" class="...">Регистрация</a>
+                {% endif %}
+            </div>
             </nav>
             <div class="hidden lg:flex items-center gap-5">
                 <a href="tel:+79089008860" class="text-sm font-semibold text-gray-900 tnum">8 (908) 900-88-60</a>
