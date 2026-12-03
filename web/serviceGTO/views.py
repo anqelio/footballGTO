@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
 from .forms import RegisterForm
-from .models import Player, PlayerVisibility, Result
+from .models import Player, PlayerVisibility, Result, UserProfile
 
 # Create your views here.
 def index(request):
@@ -30,11 +30,10 @@ def register(request):
 
 @login_required
 def profile(request):
-    profile = request.user.profile
+    profile, _ = UserProfile.objects.get_or_create(user=request.user)
     players = []
     if profile.player:
         players.append(profile.player)
-
     history = []
     for player in players:
         results = Result.objects.filter(player=player).order_by('-test_date')
@@ -51,8 +50,8 @@ def profile(request):
 def hide_card_payment(request, player_id):
     player = get_object_or_404(Player, pk=player_id)
 
-    # защита: игрок должен принадлежать текущему пользователю
-    if request.user.profile.player_id != player.id:
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    if not user_profile or user_profile.player_id != player.id:
         return redirect('profile')
 
     if request.method == 'POST':

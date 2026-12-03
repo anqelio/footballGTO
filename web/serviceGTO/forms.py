@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 from .models import UserProfile, Player
+from django.db import transaction
 
 class RegisterForm(UserCreationForm):
     email = forms.EmailField(required=True, label='Email')
@@ -25,10 +26,11 @@ class RegisterForm(UserCreationForm):
         user = super().save(commit=False)
         user.email = self.cleaned_data['email']
         if commit:
-            user.save()
-            profile = UserProfile.objects.create(user=user)
-            player_id = self.cleaned_data.get('player_id')
-            if player_id:
-                profile.player = Player.objects.get(pk=player_id)
-                profile.save()
+            with transaction.atomic():
+                user.save()
+                profile, _ = UserProfile.objects.get_or_create(user=user)
+                player_id = self.cleaned_data.get('player_id')
+                if player_id:
+                    profile.player = Player.objects.get(pk=player_id)
+                    profile.save()
         return user
