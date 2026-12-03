@@ -15,6 +15,8 @@ from datetime import datetime, timedelta
 from .models import (
     Player, Result, Application, Event, Test, Club, Feedback,
 )
+from django.contrib import admin
+from .models import UserProfile, PlayerVisibility
 
 
 # ============================================================
@@ -368,3 +370,11 @@ custom_admin_site.register(Feedback,    FeedbackAdmin)
 # автоматически из django.contrib.auth.admin, здесь регистрируем вручную.
 custom_admin_site.register(User, UserAdmin)
 custom_admin_site.register(Group, GroupAdmin)
+
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'player')
+
+@admin.register(PlayerVisibility)
+class PlayerVisibilityAdmin(admin.ModelAdmin):
+    list_display = ('player', 'is_hidden', 'hidden_until')

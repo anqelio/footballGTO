@@ -1,4 +1,6 @@
 from django.db import models
+from django.contrib.auth.models import User
+from django.utils import timezone
 
 
 class Club(models.Model):
@@ -224,3 +226,47 @@ class Anthropometry(models.Model):
         managed = False
         verbose_name = 'Антропометрия'
         verbose_name_plural = 'Антропометрия'
+        
+    
+class UserProfile(models.Model):
+    user = models.OneToOneField(
+        User, on_delete=models.CASCADE, related_name='profile'
+    )
+    player = models.ForeignKey(
+        'Player', on_delete=models.SET_NULL, null=True, blank=True,
+        related_name='profiles', verbose_name='Связанный игрок'
+    )
+
+    class Meta:
+        managed = True
+        verbose_name = 'Профиль пользователя'
+        verbose_name_plural = 'Профили пользователей'
+
+    def __str__(self):
+        return f'{self.user.username} → {self.player or "—"}'
+
+
+class PlayerVisibility(models.Model):
+    player = models.OneToOneField(
+        'Player', on_delete=models.CASCADE, related_name='visibility'
+    )
+    is_hidden = models.BooleanField(default=False, verbose_name='Скрыт')
+    hidden_until = models.DateTimeField(null=True, blank=True, verbose_name='Скрыт до')
+    payment_id = models.CharField(max_length=100, blank=True, null=True)
+
+    class Meta:
+        managed = True
+        verbose_name = 'Видимость карточки'
+        verbose_name_plural = 'Видимость карточек'
+
+    def __str__(self):
+        state = 'скрыт' if self.is_hidden else 'виден'
+        return f'{self.player} – {state}'
+
+    @property
+    def is_currently_hidden(self):
+        if not self.is_hidden:
+            return False
+        if self.hidden_until and self.hidden_until < timezone.now():
+            return False
+        return True

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Скрыть карточку игрока</h2>
+<p>Игрок: <b>{{ player.first_name }} {{ player.last_name }}</b></p>
+<p>Стоимость: <b>500 ₽</b>. Карточка будет скрыта из общих результатов на 1 год.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Оплатить 500 ₽ и скрыть</button>
+</form>
+<p><a href="{% url 'profile' %}">Отмена</a></p>
+{% endblock %}

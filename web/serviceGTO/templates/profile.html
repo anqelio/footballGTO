@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Личный кабинет</h2>
+<p><a href="{% url 'logout' %}">Выйти</a></p>
+
+{% for item in history %}
+    {% with player=item.player visibility=item.visibility %}
+    <h3>{{ player.first_name }} {{ player.last_name }}</h3>
+    {% if player.club %}<p>Клуб: {{ player.club }}</p>{% endif %}
+
+    {% if visibility and visibility.is_currently_hidden %}
+        <p style="color:green;">
+            Карточка скрыта из общих результатов
+            {% if visibility.hidden_until %}
+                до {{ visibility.hidden_until|date:"d.m.Y" }}
+            {% endif %}
+        </p>
+    {% else %}
+        <a href="{% url 'hide_card_payment' player.id %}">
+            Скрыть карточку из общих результатов (500 ₽)
+        </a>
+    {% endif %}
+
+    <h4>История тестирования</h4>
+    <table border="1" cellpadding="6">
+        <tr><th>Дата</th><th>Тест</th><th>Результат</th></tr>
+        {% for r in item.results %}
+        <tr>
+            <td>{{ r.test_date|date:"d.m.Y" }}</td>
+            <td>{{ r.test.name }}</td>
+            <td>{{ r.value }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">Нет результатов</td></tr>
+        {% endfor %}
+    </table>
+    {% endwith %}
+{% empty %}
+    <p>К вашему аккаунту не привязан ни один игрок.</p>
+{% endfor %}
+{% endblock %}
