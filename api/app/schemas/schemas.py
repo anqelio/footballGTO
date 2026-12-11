@@ -261,8 +261,43 @@ class Feedback(FeedbackBase):
     created_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)
-    
-    
+
+
+class ParentRegisterRequest(BaseModel):
+    email: str
+    password: str = Field(min_length=8, max_length=128)
+    full_name: str = Field(min_length=2, max_length=200)
+    phone: str = Field(min_length=5, max_length=20)
+    invite_code: str = Field(min_length=4, max_length=50)
+
+
+class ParentLoginRequest(BaseModel):
+    email: str
+    password: str
+
+
+class ParentRegisterResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    parent_id: int
+
+
+class ParentLoginResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    parent_id: int
+
+
+class ParentPublic(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    email: str
+    full_name: str
+    phone: str
+    created_at: Optional[datetime] = None
+
+
 class PlayerCardResponse(BaseModel):
     id: int
     first_name: str
@@ -291,3 +326,28 @@ class ProgressResponse(BaseModel):
     test_id: int
     test_name: str
     points: list[ProgressPoint]
+    
+
+class PaymentCreateResponse(BaseModel):
+    payment_id: int
+    service_type: str
+    amount: Decimal
+    status: str
+    confirmation_url: Optional[str] = None
+
+
+class PaymentStatusResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    player_id: int
+    service_type: str
+    amount: Decimal
+    status: str
+    created_at: Optional[datetime] = None
+    paid_at: Optional[datetime] = None
+
+
+class PhotoUploadResponse(BaseModel):
+    photo_url: str
+    message: str = "Фото обновлено"
