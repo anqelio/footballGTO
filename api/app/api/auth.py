@@ -3,7 +3,8 @@ from sqlmodel import Session, select
 from app.db.session import get_session 
 from app.models.models import Parent, Player, PlayerOwnership
 from app.schemas.schemas import ParentRegisterRequest, ParentRegisterResponse
-from app.services.security import hash_password, create_access_token
+from app.core.hashing_password import get_password_hash
+from app.core.create_token import create_access_token
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
@@ -30,7 +31,7 @@ def register_parent(data: ParentRegisterRequest, session: Session = Depends(get_
 
     parent = Parent(
         email=data.email,
-        password_hash=hash_password(data.password),
+        password_hash=get_password_hash(data.password),
         full_name=data.full_name,
         phone=data.phone,
     )
