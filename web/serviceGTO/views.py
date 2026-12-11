@@ -1,5 +1,9 @@
 from datetime import timedelta
+import requests
 
+from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login
 from django.contrib.auth.decorators import login_required
 from django.db.models import Q
@@ -8,6 +12,8 @@ from django.utils import timezone
 
 from .forms import RegisterForm
 from .models import Player, PlayerVisibility, Result, UserProfile
+
+API = settings.API_BASE_URL
 
 # Create your views here.
 def index(request):
@@ -26,6 +32,75 @@ def register(request):
     else:
         form = RegisterForm()
     return render(request, 'registration/register.html', {'form': form})
+
+
+def _api_headers(request):
+    token = request.session.get("parent_token")
+    if not token:
+        return None
+    return {"Authorization": f"Bearer {token}"}
+
+
+def cabinet_login(request):
+    if request.method == "POST":
+        resp = requests.post(
+            f"{API}/auth/login",
+            json={
+                "email": request.POST["email"],
+                "password": request.POST["password"],
+            },
+        )
+        if resp.status_code == 200:
+            request.session["parent_token"] = resp.json()["access_token"]
+            return redirect("cabinet_profile")
+        messages.error(request, "Неверный email или пароль")
+    return render(request, "cabinet/login.html")
+
+
+def cabinet_register(request):
+    if request.method == "POST":
+        resp = requests.post(
+            f"{API}/auth/register",
+            json={
+                "email": request.POST["email"],
+                "password": request.POST["password"],
+                "full_name": request.POST["full_name"],
+                "phone": request.POST["phone"],
+                "invite_code": request.POST["invite_code"],
+            },
+        )
+        if resp.status_code == 200:
+            request.session["parent_token"] = resp.json()["access_token"]
+            return redirect("cabinet_profile")
+        messages.error(request, resp.json().get("detail", "Ошибка регистрации"))
+    return render(request, "cabinet/register.html")
+
+
+def cabinet_profile(request):
+    headers = _api_headers(request)
+    if not headers:
+        return redirect("cabinet_login")
+
+    player = requests.get(f"{API}/me/player", headers=headers).json()
+    return render(request, "cabinet/profile.html", {"player": player})
+
+
+def cabinet_results(request):
+    headers = _api_headers(request)
+    if not headers:
+        return redirect("cabinet_login")
+
+    results = requests.get(f"{API}/me/player/results", headers=headers).json()
+    return render(request, "cabinet/results.html", {"results": results})
+
+
+def cabinet_progress(request):
+    headers = _api_headers(request)
+    if not headers:
+        return redirect("cabinet_login")
+
+    progress = requests.get(f"{API}/me/player/progress", headers=headers).json()
+    return render(request, "cabinet/progress.html", {"progress": progress})
 
 
 @login_required
