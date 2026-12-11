@@ -4,7 +4,7 @@ from sqlmodel import Session, select
 from app.db.session import get_session
 from app.api.deps import get_current_parent
 from app.models.models import Parent, Player, PlayerOwnership, Result, Test
-from app.schemas import PlayerCardResponse, ResultResponse, ProgressResponse, ProgressPoint,
+from app.schemas import PlayerCardResponse, ResultResponse, ProgressResponse, ProgressPoint
 
 router = APIRouter(prefix="/me", tags=["parent-cabinet"])
 
