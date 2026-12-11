@@ -149,3 +149,14 @@ def visible_players_queryset():
         Q(visibility__is_hidden=True) &
         (Q(visibility__hidden_until__isnull=True) | Q(visibility__hidden_until__gt=now))
     )
+    
+
+def pay_hide_player(request):
+    headers = _api_headers(request)
+    if not headers:
+        return redirect("cabinet_login")
+    resp = requests.post(f"{API}/payments/hide", headers=headers)
+    if resp.status_code == 200:
+        return redirect(resp.json()["confirmation_url"])
+    messages.error(request, "Не удалось создать платёж")
+    return redirect("cabinet_profile")
