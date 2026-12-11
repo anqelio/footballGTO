@@ -5,7 +5,7 @@ from . import views
 
 urlpatterns = [
     path('accounts/login/', auth_views.LoginView.as_view(
-        template_name='registration/login.html'
+        template_name='cabinet/login.html'
     ), name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='login'), name='logout'),
     path('accounts/register/', views.register, name='register'),
