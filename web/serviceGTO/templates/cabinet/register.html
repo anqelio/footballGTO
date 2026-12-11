@@ -1,0 +1,41 @@
+{% extends "cabinet/base_cabinet.html" %}
+{% block title %}Регистрация{% endblock %}
+
+{% block content %}
+<div class="cabinet-card" style="max-width: 480px; margin: 0 auto;">
+    <h1>Регистрация родителя</h1>
+    <p class="form-hint">
+        Чтобы привязать ребёнка, введите инвайт-код, который выдал тренер
+        или администратор клуба.
+    </p>
+    <form method="post" action="{% url 'cabinet_register' %}">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="full_name">ФИО родителя</label>
+            <input type="text" id="full_name" name="full_name" required>
+        </div>
+        <div class="form-row">
+            <label for="phone">Телефон</label>
+            <input type="tel" id="phone" name="phone" required placeholder="+7 ...">
+        </div>
+        <div class="form-row">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-row">
+            <label for="password">Пароль (минимум 8 символов)</label>
+            <input type="password" id="password" name="password" required minlength="8">
+        </div>
+        <div class="form-row">
+            <label for="invite_code">Инвайт-код игрока</label>
+            <input type="text" id="invite_code" name="invite_code" required
+                   placeholder="Например: ABC-123-XYZ">
+            <div class="form-hint">Код выдаётся при занесении игрока в систему.</div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Зарегистрироваться</button>
+    </form>
+    <p style="margin-top: 16px; text-align: center;">
+        Уже есть аккаунт? <a href="{% url 'cabinet_login' %}">Войти</a>
+    </p>
+</div>
+{% endblock %}

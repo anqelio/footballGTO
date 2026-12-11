@@ -160,3 +160,8 @@ def pay_hide_player(request):
         return redirect(resp.json()["confirmation_url"])
     messages.error(request, "Не удалось создать платёж")
     return redirect("cabinet_profile")
+
+
+def cabinet_logout(request):
+    request.session.pop("parent_token", None)
+    return redirect("cabinet_login")

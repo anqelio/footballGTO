@@ -1,0 +1,29 @@
+{% extends "cabinet/base_cabinet.html" %}
+{% block title %}Прогресс{% endblock %}
+
+{% block content %}
+<div class="cabinet-card">
+    <h1>Прогресс тестирования</h1>
+    {% if progress %}
+        {% for item in progress %}
+            <div class="progress-block">
+                <h3>{{ item.test_name }}</h3>
+                {% if item.points %}
+                    <div class="progress-points">
+                        {% for p in item.points %}
+                            <div class="progress-point">
+                                <span class="date">{{ p.date }}</span>
+                                {{ p.value }}
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <p class="form-hint">Нет данных.</p>
+                {% endif %}
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>Пока нет данных о прогрессе.</p>
+    {% endif %}
+</div>
+{% endblock %}

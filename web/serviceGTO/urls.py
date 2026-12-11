@@ -18,4 +18,5 @@ urlpatterns = [
     path("cabinet/results/", views.cabinet_results, name="cabinet_results"),
     path("cabinet/progress/", views.cabinet_progress, name="cabinet_progress"),
     path("cabinet/pay/hide/", views.pay_hide_player, name="pay_hide"),
+    path("cabinet/logout/", views.cabinet_logout, name="cabinet_logout"),
 ]
