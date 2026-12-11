@@ -31,7 +31,7 @@ def register(request):
             return redirect('profile')
     else:
         form = RegisterForm()
-    return render(request, 'registration/register.html', {'form': form})
+    return render(request, 'cabinet/register.html', {'form': form})
 
 
 def _api_headers(request):
