@@ -1,0 +1,57 @@
+{% extends "cabinet/base_cabinet.html" %}
+{% block title %}Карточка игрока{% endblock %}
+
+{% block content %}
+<div class="cabinet-card">
+    <div class="player-header">
+        {% if player.photo_url %}
+            <img class="player-photo" src="{{ player.photo_url }}" alt="Фото игрока">
+        {% else %}
+            <div class="player-photo"></div>
+        {% endif %}
+        <div>
+            <h1 style="margin: 0;">{{ player.first_name }} {{ player.last_name }}</h1>
+            {% if player.birth_date %}
+                <p style="margin: 4px 0; color:#4b5563;">Дата рождения: {{ player.birth_date }}</p>
+            {% endif %}
+            {% if player.club_id %}
+                <p style="margin: 4px 0; color:#4b5563;">Клуб ID: {{ player.club_id }}</p>
+            {% endif %}
+            {% if player.is_hidden %}
+                <p><span class="badge">Скрыт из публичных рейтингов</span></p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="cabinet-actions">
+        <a href="{% url 'cabinet_results' %}" class="btn btn-secondary">Все тесты</a>
+        <a href="{% url 'cabinet_progress' %}" class="btn btn-secondary">Прогресс</a>
+        {% if not player.is_hidden %}
+            <a href="{% url 'pay_hide' %}" class="btn btn-warning"
+               onclick="return confirm('Скрыть игрока из публичных списков за 1000 ₽?');">
+                Скрыть игрока — 1000 ₽
+            </a>
+        {% endif %}
+        <a href="{% url 'pay_photo' %}" class="btn btn-primary"
+           onclick="return confirm('Оплатить смену фото за 500 ₽?');">
+            Сменить фото — 500 ₽
+        </a>
+    </div>
+</div>
+
+<div class="cabinet-card">
+    <h2>Загрузить новое фото</h2>
+    <p class="form-hint">
+        Форма активна после оплаты услуги «Смена фото». Если оплата ещё не прошла —
+        сначала нажмите кнопку «Сменить фото — 500 ₽» выше.
+    </p>
+    <form method="post" action="{% url 'upload_photo' %}" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="form-row">
+            <label for="photo">Файл изображения (jpg/png)</label>
+            <input type="file" id="photo" name="photo" accept="image/*" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Загрузить фото</button>
+    </form>
+</div>
+{% endblock %}

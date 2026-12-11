@@ -1,0 +1,36 @@
+{% extends "cabinet/base_cabinet.html" %}
+{% block title %}Результаты тестов{% endblock %}
+
+{% block content %}
+<div class="cabinet-card">
+    <h1>Все тестирования</h1>
+    {% if results %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Тест</th>
+                    <th>Раздел</th>
+                    <th>Качество</th>
+                    <th>Результат</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in results %}
+                    <tr>
+                        <td>{{ r.test_date }}</td>
+                        <td>{{ r.test_name }}</td>
+                        <td>{{ r.section|default:"—" }}</td>
+                        <td>{{ r.physical_quality|default:"—" }}</td>
+                        <td>
+                            {{ r.value }}{% if r.unit %} {{ r.unit }}{% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Пока нет ни одного результата тестирования.</p>
+    {% endif %}
+</div>
+{% endblock %}
