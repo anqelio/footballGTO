@@ -10,6 +10,8 @@ from app.api.router_players import router as router_players
 from app.api.router_tests import router as router_tests
 from app.api.router_results import router as router_results
 from app.api.router_events import router as router_events
+from app.api.parent_cabinet import router as router_parent_cabinet
+from app.api.auth import router as router_auth_user
 from app.api.router_application import router as router_application
 from app.api.router_user import router as router_user
 from app.api.router_feedback import router as router_feedback
@@ -50,4 +52,6 @@ app_v1.include_router(router_results, tags=['Results'])
 app_v1.include_router(router_events, tags=['Events'])
 app_v1.include_router(router_application, tags=['Applications'])
 app_v1.include_router(router_feedback, tags=['Feedback'])
+app_v1.include_router(router_parent_cabinet, tags=['ParentCabinet'])
+app_v1.include_router(router_auth_user, tags=['AuthUser'])
 add_pagination(app_v1)

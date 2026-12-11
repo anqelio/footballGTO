@@ -38,6 +38,9 @@ class Player(SQLModel, table=True):
     # Связи
     club: Optional[Club] = Relationship(back_populates="players")
     results: List["Result"] = Relationship(back_populates="player", sa_relationship_kwargs={"cascade": "all, delete-orphan"})
+    is_hidden: bool = Field(default=False, nullable=False)
+    invite_code: Optional[str] = Field(default=None, max_length=50, unique=True)
+    ownerships: List["PlayerOwnership"] = Relationship(back_populates="player")
 
 
 class Test(SQLModel, table=True):
@@ -139,3 +142,54 @@ class Anthropometry(SQLModel, table=True):
     height: float  # см
     weight: float  # кг
     chest_circumference: float
+    
+class Parent(SQLModel, table=True):
+    __tablename__ = "parents"
+    id: Optional[int] = Field(default=None, primary_key=True)
+    email: str = Field(max_length=255, unique=True, nullable=False)
+    password_hash: str = Field(max_length=255, nullable=False)
+    full_name: str = Field(max_length=200, nullable=False)
+    phone: str = Field(max_length=20, nullable=False)
+    created_at: Optional[datetime] = Field(
+        default=None, sa_column_kwargs={"server_default": text("CURRENT_TIMESTAMP")}
+    )
+
+    players: List["PlayerOwnership"] = Relationship(back_populates="parent")
+
+
+class PlayerOwnership(SQLModel, table=True):
+    """Связь родителя с игроком. Один игрок может быть привязан только к одному активному родителю."""
+    __tablename__ = "player_ownerships"
+    __table_args__ = (
+        Index("idx_ownership_parent", "parent_id"),
+        Index("idx_ownership_player", "player_id"),
+    )
+
+    id: Optional[int] = Field(default=None, primary_key=True)
+    parent_id: int = Field(foreign_key="parents.id", ondelete="CASCADE", nullable=False)
+    player_id: int = Field(foreign_key="players.id", ondelete="CASCADE", nullable=False)
+    status: str = Field(default="pending", max_length=20)  # pending / verified / rejected
+    verification_method: Optional[str] = Field(default=None, max_length=50)  # invite_code / manual / sms
+    invite_code_used: Optional[str] = Field(default=None, max_length=50)
+    verified_at: Optional[datetime] = Field(default=None)
+    created_at: Optional[datetime] = Field(
+        default=None, sa_column_kwargs={"server_default": text("CURRENT_TIMESTAMP")}
+    )
+
+    parent: Optional[Parent] = Relationship(back_populates="players")
+    player: Optional["Player"] = Relationship(back_populates="ownerships")
+
+
+class Payment(SQLModel, table=True):
+    __tablename__ = "payments"
+    id: Optional[int] = Field(default=None, primary_key=True)
+    parent_id: int = Field(foreign_key="parents.id", ondelete="CASCADE", nullable=False)
+    player_id: int = Field(foreign_key="players.id", ondelete="CASCADE", nullable=False)
+    service_type: str = Field(max_length=20)  # hide_player / change_photo
+    amount: Decimal = Field(sa_column=Column(Numeric(10, 2), nullable=False))
+    status: str = Field(default="pending", max_length=20)  # pending / succeeded / canceled
+    yookassa_payment_id: Optional[str] = Field(default=None, max_length=100)
+    created_at: Optional[datetime] = Field(
+        default=None, sa_column_kwargs={"server_default": text("CURRENT_TIMESTAMP")}
+    )
+    paid_at: Optional[datetime] = Field(default=None)

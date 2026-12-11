@@ -261,3 +261,33 @@ class Feedback(FeedbackBase):
     created_at: Optional[datetime] = None
 
     model_config = ConfigDict(from_attributes=True)
+    
+    
+class PlayerCardResponse(BaseModel):
+    id: int
+    first_name: str
+    last_name: str
+    birth_date: Optional[date]
+    club_id: Optional[int]
+    photo_url: Optional[str]
+    is_hidden: bool
+
+
+class ResultResponse(BaseModel):
+    test_name: str
+    section: Optional[str]
+    physical_quality: Optional[str]
+    test_date: date
+    value: float
+    unit: Optional[str]
+
+
+class ProgressPoint(BaseModel):
+    date: date
+    value: float
+
+
+class ProgressResponse(BaseModel):
+    test_id: int
+    test_name: str
+    points: list[ProgressPoint]
