@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException, Depends
 from sqlmodel import Session, select
 from app.db.session import get_session 
 from app.models.models import Parent, Player, PlayerOwnership
-from app.schemas.auth import ParentRegisterRequest, ParentRegisterResponse
+from app.schemas.schemas import ParentRegisterRequest, ParentRegisterResponse
 from app.services.security import hash_password, create_access_token
 
 router = APIRouter(prefix="/auth", tags=["auth"])
