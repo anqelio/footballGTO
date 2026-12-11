@@ -1,41 +1,77 @@
-{% extends 'base.html' %}
+{% extends "base_auth.html" %}
+{% load static %}
+
+{% block title %}Личный кабинет — Футбольное ГТО{% endblock %}
+
 {% block content %}
-<h2>Личный кабинет</h2>
-<p><a href="{% url 'logout' %}">Выйти</a></p>
+<div class="auth-container auth-container--wide">
 
-{% for item in history %}
-    {% with player=item.player visibility=item.visibility %}
-    <h3>{{ player.first_name }} {{ player.last_name }}</h3>
-    {% if player.club %}<p>Клуб: {{ player.club }}</p>{% endif %}
-
-    {% if visibility and visibility.is_currently_hidden %}
-        <p style="color:green;">
-            Карточка скрыта из общих результатов
-            {% if visibility.hidden_until %}
-                до {{ visibility.hidden_until|date:"d.m.Y" }}
-            {% endif %}
-        </p>
-    {% else %}
-        <a href="{% url 'hide_card_payment' player.id %}">
-            Скрыть карточку из общих результатов (500 ₽)
-        </a>
+    {% if messages %}
+        <ul class="auth-messages">
+            {% for message in messages %}
+                <li class="auth-message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
     {% endif %}
 
-    <h4>История тестирования</h4>
-    <table border="1" cellpadding="6">
-        <tr><th>Дата</th><th>Тест</th><th>Результат</th></tr>
-        {% for r in item.results %}
-        <tr>
-            <td>{{ r.test_date|date:"d.m.Y" }}</td>
-            <td>{{ r.test.name }}</td>
-            <td>{{ r.value }}</td>
-        </tr>
-        {% empty %}
-        <tr><td colspan="3">Нет результатов</td></tr>
-        {% endfor %}
-    </table>
-    {% endwith %}
-{% empty %}
-    <p>К вашему аккаунту не привязан ни один игрок.</p>
-{% endfor %}
+    <div class="profile-header">
+        <div class="profile-avatar">
+            {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" alt="Аватар">
+            {% else %}
+                {{ user.username|first|upper }}
+            {% endif %}
+        </div>
+        <div class="profile-heading">
+            <h2>{{ user.get_full_name|default:user.username }}</h2>
+            <span class="profile-role">
+                {% if user.is_staff %}Тренер{% else %}Игрок{% endif %}
+            </span>
+        </div>
+    </div>
+
+    <div class="profile-info">
+        <div class="profile-info-row">
+            <span class="label">Логин</span>
+            <span class="value">{{ user.username }}</span>
+        </div>
+        <div class="profile-info-row">
+            <span class="label">Email</span>
+            <span class="value">{{ user.email|default:"—" }}</span>
+        </div>
+        <div class="profile-info-row">
+            <span class="label">Дата регистрации</span>
+            <span class="value">{{ user.date_joined|date:"d.m.Y" }}</span>
+        </div>
+        <div class="profile-info-row">
+            <span class="label">Последний вход</span>
+            <span class="value">{{ user.last_login|date:"d.m.Y H:i"|default:"—" }}</span>
+        </div>
+    </div>
+
+    <div class="profile-section">
+        <h3>Статистика</h3>
+        <div class="profile-stats">
+            <div class="stat-card">
+                <div class="stat-value">{{ tests_passed|default:0 }}</div>
+                <div class="stat-label">Пройдено тестов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ average_score|default:0 }}%</div>
+                <div class="stat-label">Средний результат</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ best_score|default:0 }}%</div>
+                <div class="stat-label">Лучший результат</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-actions">
+    <form method="post" action="{% url 'logout' %}" style="display: contents;">
+        {% csrf_token %}
+        <button type="submit" class="btn-danger">Выйти</button>
+    </form>
+</div>
+</div>
 {% endblock %}
