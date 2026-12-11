@@ -22,7 +22,6 @@ from serviceGTO.admin import custom_admin_site
 
 urlpatterns = [
     path('admin/', custom_admin_site.urls),
-
     path('', views.index, name='index'),
     path('results/', views.results, name='results'),
     path('', include('serviceGTO.urls')),

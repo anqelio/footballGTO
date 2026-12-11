@@ -1,26 +1,101 @@
-{% extends 'base.html' %}
+{% extends "base_auth.html" %}
+{% load static %}
+
+{% block title %}Регистрация — Футбольное ГТО{% endblock %}
+
 {% block content %}
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-  <div class="max-w-md w-full space-y-8">
-    <div>
-      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Регистрация</h2>
-    </div>
-    <form class="mt-8 space-y-6" method="post">
-      {% csrf_token %}
-      <div class="rounded-md shadow-sm -space-y-px">
-        {{ form.as_p }}
-      </div>
-      <div>
-        <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-          Зарегистрироваться
-        </button>
-      </div>
+<div class="auth-container">
+    <h2>Регистрация</h2>
+    <p class="auth-subtitle">Создайте аккаунт для прохождения тестов</p>
+
+    {% if messages %}
+        <ul class="auth-messages">
+            {% for message in messages %}
+                <li class="auth-message {{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if form.non_field_errors %}
+        <ul class="auth-messages">
+            {% for error in form.non_field_errors %}
+                <li class="auth-message error">{{ error }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post" class="auth-form" novalidate>
+        {% csrf_token %}
+
+        <div class="form-group {% if form.username.errors %}has-error{% endif %}">
+            <label for="{{ form.username.id_for_label }}">Имя пользователя</label>
+            <input type="text"
+                   name="{{ form.username.name }}"
+                   id="{{ form.username.id_for_label }}"
+                   value="{{ form.username.value|default:'' }}"
+                   placeholder="Придумайте логин"
+                   autocomplete="username"
+                   autofocus
+                   required>
+            {% if form.username.help_text %}
+                <div class="field-help">{{ form.username.help_text|safe }}</div>
+            {% endif %}
+            {% for error in form.username.errors %}
+                <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        {# Email — если добавите поле в форму регистрации #}
+        {% if form.email %}
+        <div class="form-group {% if form.email.errors %}has-error{% endif %}">
+            <label for="{{ form.email.id_for_label }}">Email</label>
+            <input type="email"
+                   name="{{ form.email.name }}"
+                   id="{{ form.email.id_for_label }}"
+                   value="{{ form.email.value|default:'' }}"
+                   placeholder="you@example.com"
+                   autocomplete="email"
+                   required>
+            {% for error in form.email.errors %}
+                <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="form-group {% if form.password1.errors %}has-error{% endif %}">
+            <label for="{{ form.password1.id_for_label }}">Пароль</label>
+            <input type="password"
+                   name="{{ form.password1.name }}"
+                   id="{{ form.password1.id_for_label }}"
+                   placeholder="Минимум 8 символов"
+                   autocomplete="new-password"
+                   required>
+            {% if form.password1.help_text %}
+                <div class="field-help">{{ form.password1.help_text|safe }}</div>
+            {% endif %}
+            {% for error in form.password1.errors %}
+                <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group {% if form.password2.errors %}has-error{% endif %}">
+            <label for="{{ form.password2.id_for_label }}">Подтвердите пароль</label>
+            <input type="password"
+                   name="{{ form.password2.name }}"
+                   id="{{ form.password2.id_for_label }}"
+                   placeholder="Повторите пароль"
+                   autocomplete="new-password"
+                   required>
+            {% for error in form.password2.errors %}
+                <div class="field-error">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <button type="submit" class="btn-primary">Зарегистрироваться</button>
     </form>
-    <div class="text-sm text-center">
-      <a href="{% url 'login' %}" class="font-medium text-blue-600 hover:text-blue-500">
-        Уже есть аккаунт? Войти
-      </a>
+
+    <div class="auth-links">
+        Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a>
     </div>
-  </div>
 </div>
 {% endblock %}
