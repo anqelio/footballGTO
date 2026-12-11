@@ -12,4 +12,11 @@ urlpatterns = [
     path('accounts/profile/', views.profile, name='profile'),
     path('payment/hide-card/<int:player_id>/', views.hide_card_payment,
          name='hide_card_payment'),
+    path("cabinet/", views.cabinet_profile, name="cabinet_profile"),
+    path("cabinet/login/", views.cabinet_login, name="cabinet_login"),
+    path("cabinet/register/", views.cabinet_register, name="cabinet_register"),
+    path("cabinet/results/", views.cabinet_results, name="cabinet_results"),
+    path("cabinet/progress/", views.cabinet_progress, name="cabinet_progress"),
+    path("cabinet/pay/hide/", views.pay_hide_player, name="pay_hide"),
+    path("cabinet/pay/photo/", views.pay_change_photo, name="pay_photo")
 ]
