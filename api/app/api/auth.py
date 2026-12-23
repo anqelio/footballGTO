@@ -4,7 +4,7 @@ from app.db.session import get_session
 from app.models.models import Parent, Player, PlayerOwnership
 from app.schemas.schemas import ParentLoginRequest, ParentLoginResponse
 from app.schemas.schemas import ParentRegisterRequest, ParentRegisterResponse
-from app.core.hashing_password import get_password_hash
+from app.core.hashing_password import get_password_hash, verify_password
 from app.core.create_token import create_access_token
 
 router = APIRouter(prefix="/auth", tags=["auth"])
