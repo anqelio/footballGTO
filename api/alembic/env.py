@@ -47,9 +47,16 @@ def include_object(object, name, type_, reflected, compare_to):
     """
     if type_ == "table":
         return name not in IGNORE_TABLES
-    parent_table = getattr(object, "table", None) or getattr(object, "parent", None)
-    if parent_table is not None and parent_table.name in IGNORE_TABLES:
-        return False
+
+    parent_table = getattr(object, "table", None)
+    if parent_table is None:
+        parent_table = getattr(object, "parent", None)
+
+    if parent_table is not None:
+        table_name = getattr(parent_table, "name", None)
+        if table_name in IGNORE_TABLES:
+            return False
+
     return True
 
 
