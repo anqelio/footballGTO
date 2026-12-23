@@ -41,22 +41,23 @@ IGNORE_TABLES = {
     "django_migrations"
 }
 
+IGNORE_PREFIXES = ("django_", "auth_", "admin_panel_")
+
 def include_object(object, name, type_, reflected, compare_to):
-    """
-    Возвращает False для таблиц (и их объектов), которые нужно игнорировать.
-    """
     if type_ == "table":
-        return name not in IGNORE_TABLES
+        if name in IGNORE_TABLES:
+            return False
+        if any(name.startswith(prefix) for prefix in IGNORE_PREFIXES):
+            return False
+        return True
 
     parent_table = getattr(object, "table", None)
     if parent_table is None:
         parent_table = getattr(object, "parent", None)
-
     if parent_table is not None:
         table_name = getattr(parent_table, "name", None)
-        if table_name in IGNORE_TABLES:
+        if table_name and (table_name in IGNORE_TABLES or any(table_name.startswith(p) for p in IGNORE_PREFIXES)):
             return False
-
     return True
 
 
