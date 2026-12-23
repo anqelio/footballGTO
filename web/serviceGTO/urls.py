@@ -8,6 +8,7 @@ urlpatterns = [
         template_name='cabinet/login.html'
     ), name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='login'), name='logout'),
+    path('accounts/profile/', views.profile, name='profile'),
     path('payment/hide-card/<int:player_id>/', views.hide_card_payment,
          name='hide_card_payment'),
     path("cabinet/", views.cabinet_profile, name="cabinet_profile"),
