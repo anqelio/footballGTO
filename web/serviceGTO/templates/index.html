@@ -123,6 +123,16 @@
             <a href="#rating" class="nav-link">Рейтинг</a>
             <a href="#events" class="nav-link">Мероприятия</a>
             <a href="#contact" class="nav-link">Контакты</a>
+            <div class="flex items-center space-x-4">
+                {% if user.is_authenticated %}
+                <a href="{% url 'profile' %}" class="...">Личный кабинет</a>
+                <form method="post" action="{% url 'logout' %}" style="display: inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-logout">Выйти</button>
+                </form>
+                {% else %}
+                <a href="{% url 'login' %}" class="...">Войти</a>
+            {% endif %}
             <div class="rule my-2"></div>
             <a href="tel:+79089008860" class="font-semibold tnum">8 (908) 900-88-60</a>
             <a href="#registration-form" class="btn btn-red justify-center">Записаться</a>
