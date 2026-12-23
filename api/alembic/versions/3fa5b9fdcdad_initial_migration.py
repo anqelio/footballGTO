@@ -6,7 +6,7 @@ Create Date: 2026-12-23 14:16:34.614797
 
 """
 from typing import Sequence, Union
-
+import sqlmodel
 from alembic import op
 import sqlalchemy as sa
 from sqlalchemy.dialects import postgresql
