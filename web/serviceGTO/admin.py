@@ -54,9 +54,10 @@ class ClubAdmin(ModelAdmin):
 class PlayerAdmin(ModelAdmin):
     list_display        = ('full_name', 'age_display', 'club',
                            'gender_display', 'preferred_foot_display',
+                           'invite_code', 'is_hidden',
                            'created_at')
-    list_filter         = ('gender', 'preferred_foot', 'club')
-    search_fields       = ('first_name', 'last_name')
+    list_filter         = ('gender', 'preferred_foot', 'club', 'is_hidden')
+    search_fields       = ('first_name', 'last_name', 'invite_code')
     date_hierarchy      = 'birth_date'
     ordering            = ('last_name', 'first_name')
     autocomplete_fields = ('club',)
@@ -64,6 +65,7 @@ class PlayerAdmin(ModelAdmin):
     inlines             = (ResultInline,)
     save_on_top         = True
     list_per_page       = 25
+    list_editable       = ('is_hidden',)
 
     fieldsets = (
         ('Личные данные', {
@@ -75,6 +77,12 @@ class PlayerAdmin(ModelAdmin):
         }),
         ('Фото', {
             'fields': ('photo_url', 'photo_preview'),
+        }),
+        ('Приватность и доступ', {
+            'fields': ('invite_code', 'is_hidden'),
+            'description': 'invite_code — уникальный код для скрытого '
+                           'доступа к профилю; is_hidden скрывает игрока '
+                           'из публичного списка.',
         }),
         ('Служебное', {
             'fields': ('created_at',),
