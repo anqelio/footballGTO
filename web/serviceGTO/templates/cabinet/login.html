@@ -1,10 +1,16 @@
 {% extends "cabinet/base_cabinet.html" %}
+{% load static %}
 {% block title %}Вход{% endblock %}
 
 {% block content %}
 <div class="cabinet-card" style="max-width: 420px; margin: 0 auto;">
     <h1>Вход в кабинет</h1>
-    <form method="post" action="{% url 'cabinet_login' %}">
+
+    <div id="cabinetLoginError"
+         style="color:#991b1b; background:#fee2e2; padding:10px 14px;
+                border-radius:8px; margin-bottom:12px; display:none;"></div>
+
+    <form id="cabinetLoginForm" method="post" action="{% url 'cabinet_login' %}">
         {% csrf_token %}
         <div class="form-row">
             <label for="email">Email</label>
@@ -16,8 +22,13 @@
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Войти</button>
     </form>
+
     <p style="margin-top: 16px; text-align: center;">
         Нет аккаунта? <a href="{% url 'cabinet_register' %}">Зарегистрироваться</a>
     </p>
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/cabinet.js' %}"></script>
 {% endblock %}

@@ -31,7 +31,7 @@ function initCabinetLogin() {
         e.preventDefault();
         const btn = form.querySelector('button[type="submit"]');
         btn.disabled = true;
-        if (errBox) errBox.textContent = '';
+        if (errBox) errBox.textContent = err.message;
 
         try {
             const res = await fetch(`${CAB_API}/parent-auth/login`, {
@@ -176,6 +176,13 @@ async function loadCabinetProgress() {
     } catch (e) {
         host.innerHTML = `<p class="form-hint">${e.message}</p>`;
     }
+}
+
+function cabShowError(el, msg) {
+    if (!el) return;
+    if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+    el.style.display = 'block';
+    el.textContent = msg;
 }
 
 /* ============ LOGOUT ============ */
