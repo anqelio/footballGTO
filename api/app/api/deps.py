@@ -5,7 +5,7 @@ from sqlmodel import Session
 
 from app.db.session import get_session
 from app.models.models import Parent
-from app.core.create_token import SECRET_KEY as settings
+from app.core import create_token
 
 security = HTTPBearer()
 
@@ -16,7 +16,7 @@ def get_current_parent(
 ) -> Parent:
     token = credentials.credentials
     try:
-        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+        payload = jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])
     except JWTError:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Неверный токен")
 
