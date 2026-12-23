@@ -7,7 +7,7 @@ from app.schemas.schemas import ParentRegisterRequest, ParentRegisterResponse
 from app.core.hashing_password import get_password_hash, verify_password
 from app.core.create_token import create_access_token
 
-router = APIRouter(prefix="/auth", tags=["auth"])
+router = APIRouter(prefix="/parent-auth", tags=["parent-auth"])
 
 @router.post("/login", response_model=ParentLoginResponse)
 def login_parent(data: ParentLoginRequest, session: Session = Depends(get_session)):

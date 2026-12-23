@@ -1,7 +1,5 @@
 from datetime import timedelta
 import requests
-import logging
-from requests.exceptions import RequestException
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -16,97 +14,21 @@ from .models import Player, PlayerVisibility, Result, UserProfile
 
 API = settings.API_BASE_URL
 
-logger = logging.getLogger(__name__)
-
 # Create your views here.
-def _read_json(resp):
-    try:
-        return resp.json()
-    except ValueError:
-        logger.error("Non-JSON response from FastAPI: status=%s ctype=%s body=%r",
-                     resp.status_code, resp.headers.get("Content-Type"),
-                     resp.text[:500])
-        return None
-
 def index(request):
     return render(request, 'index.html')
 
 def results(request):
     return render(request, 'results.html')
 
-def register(request):
-    if request.method == 'POST':
-        form = RegisterForm(request.POST)
-        if form.is_valid():
-            user = form.save()
-            login(request, user)
-            return redirect('profile')
-    else:
-        form = RegisterForm()
-    return render(request, 'cabinet/register.html', {'form': form})
-
-
-def _api_headers(request):
-    token = request.session.get("parent_token")
-    if not token:
-        return None
-    return {"Authorization": f"Bearer {token}"}
-
-
 def cabinet_login(request):
-    if request.method == "POST":
-        try:
-            resp = requests.post(
-                f"{API}/auth/login",
-                json={"email": request.POST["email"],
-                      "password": request.POST["password"]},
-                timeout=10,
-            )
-        except RequestException:
-            logger.exception("FastAPI login unreachable")
-            messages.error(request, "Сервис авторизации недоступен")
-            return render(request, "cabinet/login.html")
-
-        data = _read_json(resp)
-        if resp.status_code == 200 and data:
-            request.session["parent_token"] = data["access_token"]
-            return redirect("cabinet_profile")
-
-        detail = (data or {}).get("detail")
-        if isinstance(detail, list):
-            detail = "; ".join(f"{e.get('loc',['?'])[-1]}: {e.get('msg','')}"
-                               for e in detail)
-        messages.error(request, detail or f"Ошибка входа (HTTP {resp.status_code})")
     return render(request, "cabinet/login.html")
 
-
 def cabinet_register(request):
-    if request.method == "POST":
-        resp = requests.post(
-            f"{API}/auth/register",
-            json={
-                "email": request.POST["email"],
-                "password": request.POST["password"],
-                "full_name": request.POST["full_name"],
-                "phone": request.POST["phone"],
-                "invite_code": request.POST["invite_code"],
-            },
-        )
-        if resp.status_code == 200:
-            request.session["parent_token"] = resp.json()["access_token"]
-            return redirect("cabinet_profile")
-        messages.error(request, resp.json().get("detail", "Ошибка регистрации"))
     return render(request, "cabinet/register.html")
 
-
 def cabinet_profile(request):
-    headers = _api_headers(request)
-    if not headers:
-        return redirect("cabinet_login")
-
-    player = requests.get(f"{API}/me/player", headers=headers).json()
-    return render(request, "cabinet/profile.html", {"player": player})
-
+    return render(request, "cabinet/profile.html")
 
 def cabinet_results(request):
     headers = _api_headers(request)
@@ -116,15 +38,11 @@ def cabinet_results(request):
     results = requests.get(f"{API}/me/player/results", headers=headers).json()
     return render(request, "cabinet/results.html", {"results": results})
 
+def cabinet_results(request):
+    return render(request, "cabinet/results.html")
 
 def cabinet_progress(request):
-    headers = _api_headers(request)
-    if not headers:
-        return redirect("cabinet_login")
-
-    progress = requests.get(f"{API}/me/player/progress", headers=headers).json()
-    return render(request, "cabinet/progress.html", {"progress": progress})
-
+    return render(request, "cabinet/progress.html")
 
 @login_required
 def profile(request):
@@ -186,5 +104,4 @@ def pay_hide_player(request):
 
 
 def cabinet_logout(request):
-    request.session.pop("parent_token", None)
     return redirect("cabinet_login")
