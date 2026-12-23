@@ -37,6 +37,8 @@ class PlayerBase(BaseModel):
     preferred_foot: Optional[str] = Field(None, pattern="^(left|right)$")
     club_id: Optional[int] = None
     photo_url: Optional[str] = None
+    is_hidden: bool = False
+    invite_code: Optional[str] = None
 
     @field_validator("gender", mode="before")
     def validate_gender(cls, v):
@@ -58,7 +60,8 @@ class PlayerCreate(PlayerBase):
 class Player(PlayerBase):
     id: int
     created_at: Optional[datetime] = None
-
+    is_hidden: bool = False
+    invite_code: Optional[str] = None
     model_config = ConfigDict(from_attributes=True)
 
 
