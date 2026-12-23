@@ -44,7 +44,7 @@ app_v1.add_middleware(
 )
 app_v1.include_router(router_auth, tags=['Authorization'])
 app_v1.include_router(router_auth_user, tags=['AuthUser'])
-app_v1.include_routes(router_parent_cabinet, tags=['ParentCab'])
+app_v1.include_router(router_parent_cabinet, tags=['ParentCab'])
 app_v1.include_router(router_user, tags=['User'])
 app_v1.include_router(router_clubs, tags=['Clubs'])
 app_v1.include_router(router_players, tags=['Players'])
