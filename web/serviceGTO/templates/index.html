@@ -458,36 +458,82 @@
 </section>
 
 <!-- FOOTER -->
-<footer class="bg-gray-900 text-white pt-16 pb-8">
-    <div class="container mx-auto px-4">
-        <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
-            <div>
-                <img src="{% static 'img/logo-new.svg' %}" alt="Уральский Футбольный Союз" width="180" loading="lazy" decoding="async" class="brightness-0 invert opacity-90">
-                <p class="text-gray-400 text-sm mt-5 max-w-xs">Единая система тестирования юных футболистов Уральского Футбольного Союза.</p>
-            </div>
-            <div>
-                <div class="eyebrow eyebrow-light mb-4">Разделы</div>
-                <div class="grid grid-cols-2 gap-2 text-sm">
-                    <a href="#about" class="text-gray-400 hover:text-white">О проекте</a>
-                    <a href="#advantages" class="text-gray-400 hover:text-white">Преимущества</a>
-                    <a href="#rating" class="text-gray-400 hover:text-white">Рейтинг</a>
-                    <a href="#events" class="text-gray-400 hover:text-white">Мероприятия</a>
-                    <a href="/results" class="text-gray-400 hover:text-white">Результаты</a>
-                    <a href="#contact" class="text-gray-400 hover:text-white">Контакты</a>
-                </div>
-            </div>
-            <div>
-                <div class="eyebrow eyebrow-light mb-4">Контакты</div>
-                <a href="tel:+79089008860" class="block text-xl font-bold tnum">8 (908) 900-88-60</a>
-                <a href="mailto:info@uralfootball.ru" class="block text-gray-400 text-sm mt-2 hover:text-white">info@uralfootball.ru</a>
-            </div>
+<footer class="site-footer" style="margin-top:48px;background:#0f1a14;color:#cfd8d3;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;">
+  <div style="max-width:1120px;margin:0 auto;padding:40px 20px 24px;">
+
+    <!-- Верхняя часть: 4 колонки -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;">
+
+      <!-- Колонка 1: О проекте -->
+      <div>
+        <div style="font-size:16px;font-weight:700;color:#ffffff;margin-bottom:12px;">ГТО · Футбол</div>
+        <p style="font-size:13px;line-height:1.55;color:#9fb0a6;margin:0;">
+          Региональные тестирования и рейтинги юных футболистов. Запись, результаты и карточки игроков — на одном сайте.
+        </p>
+      </div>
+
+      <!-- Колонка 2: Разделы -->
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">Разделы</div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:14px;line-height:1.9;">
+          <li><a href="/" style="color:#cfd8d3;text-decoration:none;">Главная</a></li>
+          <li><a href="/results.html" style="color:#cfd8d3;text-decoration:none;">Результаты и рейтинги</a></li>
+          <li><a href="/#signup" style="color:#cfd8d3;text-decoration:none;">Записаться на тестирование</a></li>
+          <li><a href="/#contacts" style="color:#cfd8d3;text-decoration:none;">Контакты</a></li>
+        </ul>
+      </div>
+
+      <!-- Колонка 3: Контакты -->
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">Контакты</div>
+        <ul style="list-style:none;padding:0;margin:0;font-size:14px;line-height:1.9;color:#cfd8d3;">
+          <li>Екатеринбург, ул. ________, д. ___</li>
+          <li><a href="tel:+73430000000" style="color:#cfd8d3;text-decoration:none;">+7 (343) ___-__-__</a></li>
+          <li><a href="mailto:info@ufs.ru" style="color:#cfd8d3;text-decoration:none;">info@ufs.ru</a></li>
+          <li><a href="mailto:privacy@ufs.ru" style="color:#cfd8d3;text-decoration:none;">privacy@ufs.ru — по вопросам ПДн</a></li>
+        </ul>
+      </div>
+
+      <!-- Колонка 4: Соцсети -->
+      <div>
+        <div style="font-size:13px;font-weight:700;color:#ffffff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px;">Мы в соцсетях</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте"
+             style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#1e2b23;color:#cfd8d3;text-decoration:none;font-size:14px;font-weight:600;">VK</a>
+          <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"
+             style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#1e2b23;color:#cfd8d3;text-decoration:none;font-size:14px;font-weight:600;">TG</a>
+          <a href="https://youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"
+             style="display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:8px;background:#1e2b23;color:#cfd8d3;text-decoration:none;font-size:14px;font-weight:600;">YT</a>
         </div>
-        <div class="pt-6 text-xs text-gray-500 flex flex-col md:flex-row md:justify-between gap-2">
-            <div>© 2026 Уральский Футбольный Союз</div>
-            <div>Политика конфиденциальности · Обработка персональных данных</div>
-        </div>
+      </div>
+
     </div>
+
+    <!-- Разделитель -->
+    <hr style="border:0;border-top:1px solid #24332a;margin:32px 0 20px;">
+
+    <!-- Правовая часть: обязательная ссылка на политику -->
+    <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:13px;color:#8a9a90;">
+      <div>
+        © <span id="footer-year">2026</span> ГТО · Футбол. Все права защищены.
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px 20px;">
+        <a href="/privacy.html" style="color:#cfd8d3;text-decoration:underline;">Политика конфиденциальности</a>
+        <a href="/privacy.html#consent-text" style="color:#cfd8d3;text-decoration:underline;">Согласие на обработку данных</a>
+        <a href="/privacy.html" style="color:#cfd8d3;text-decoration:underline;">Распространение ПДн</a>
+      </div>
+    </div>
+
+  </div>
 </footer>
+
+<script>
+  // Автогод в футере
+  (function () {
+    var y = document.getElementById('footer-year');
+    if (y) y.textContent = new Date().getFullYear();
+  })();
+</script>
 
 <div id="videoModal" class="video-modal hidden">
     <div class="video-modal__backdrop" data-close-video></div>
@@ -500,7 +546,44 @@
         </video>
     </div>
 </div>
+<script>
+(function () {
+  // Версия политики — меняйте при обновлении privacy.html
+  var POLICY_VERSION = "2026-12-23";
 
+  function bind(formId, submitBtnId, requiredId) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+    var btn = document.getElementById(submitBtnId);
+    var req = document.getElementById(requiredId);
+
+    function update() { if (btn) btn.disabled = !(req && req.checked); }
+    if (req) req.addEventListener('change', update);
+    update();
+
+    form.addEventListener('submit', function (e) {
+      if (req && !req.checked) {
+        e.preventDefault();
+        alert('Необходимо согласие на обработку персональных данных.');
+        return;
+      }
+      // Фиксируем факт согласия (можно отправлять вместе с формой на сервер)
+      try {
+        var record = {
+          policy_version: POLICY_VERSION,
+          consent_processing: !!document.getElementById(requiredId)?.checked,
+          consent_distribution: !!form.querySelector('[name="consent_distribution"]')?.checked,
+          timestamp: new Date().toISOString()
+        };
+        localStorage.setItem('gto_consent_' + formId, JSON.stringify(record));
+      } catch (_) {}
+    });
+  }
+
+  bind('signup-form', 'submit-btn', 'consent_processing');
+  bind('pay-form', 'pay-btn', 'pay_consent');
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="{% static 'js/main.js' %}"></script>
