@@ -1,10 +1,16 @@
-// static/js/cabinet.js
 const CAB_API = '/api/v1';
-const CAB_TOKEN_KEY = 'parent_token';   // отдельно от 'access_token' админки
+const CAB_TOKEN_KEY = 'parent_token';
 
-const cabGetToken = () => localStorage.getItem(CAB_TOKEN_KEY);
-const cabSetToken = (t) => localStorage.setItem(CAB_TOKEN_KEY, t);
+const cabGetToken  = () => localStorage.getItem(CAB_TOKEN_KEY);
+const cabSetToken  = (t) => localStorage.setItem(CAB_TOKEN_KEY, t);
 const cabClearToken = () => localStorage.removeItem(CAB_TOKEN_KEY);
+
+function cabShowError(el, msg) {
+    if (!el) return;
+    if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
+    el.style.display = 'block';
+    el.textContent = msg;
+}
 
 async function cabFetch(path, opts = {}) {
     const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
@@ -31,7 +37,7 @@ function initCabinetLogin() {
         e.preventDefault();
         const btn = form.querySelector('button[type="submit"]');
         btn.disabled = true;
-        if (errBox) errBox.textContent = err.message;
+        cabShowError(errBox, '');
 
         try {
             const res = await fetch(`${CAB_API}/parent-auth/login`, {
@@ -46,8 +52,8 @@ function initCabinetLogin() {
             if (!res.ok) throw new Error(data.detail || 'Неверный email или пароль');
             cabSetToken(data.access_token);
             window.location.href = '/cabinet/';
-        } catch (err) {
-            if (errBox) errBox.textContent = err.message;
+        } catch (err) {                     // ← параметр err
+            cabShowError(errBox, err?.message || 'Ошибка входа');
         } finally {
             btn.disabled = false;
         }
@@ -64,7 +70,7 @@ function initCabinetRegister() {
         e.preventDefault();
         const btn = form.querySelector('button[type="submit"]');
         btn.disabled = true;
-        if (errBox) errBox.textContent = '';
+        cabShowError(errBox, '');
 
         try {
             const res = await fetch(`${CAB_API}/parent-auth/register`, {
@@ -86,8 +92,8 @@ function initCabinetRegister() {
             );
             cabSetToken(data.access_token);
             window.location.href = '/cabinet/';
-        } catch (err) {
-            if (errBox) errBox.textContent = err.message;
+        } catch (err) {                     // ← параметр err
+            cabShowError(errBox, err?.message || 'Ошибка регистрации');
         } finally {
             btn.disabled = false;
         }
@@ -176,13 +182,6 @@ async function loadCabinetProgress() {
     } catch (e) {
         host.innerHTML = `<p class="form-hint">${e.message}</p>`;
     }
-}
-
-function cabShowError(el, msg) {
-    if (!el) return;
-    if (!msg) { el.style.display = 'none'; el.textContent = ''; return; }
-    el.style.display = 'block';
-    el.textContent = msg;
 }
 
 /* ============ LOGOUT ============ */

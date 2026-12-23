@@ -31,12 +31,7 @@ def cabinet_profile(request):
     return render(request, "cabinet/profile.html")
 
 def cabinet_results(request):
-    headers = _api_headers(request)
-    if not headers:
-        return redirect("cabinet_login")
-
-    results = requests.get(f"{API}/me/player/results", headers=headers).json()
-    return render(request, "cabinet/results.html", {"results": results})
+    return render(request, "cabinet/results.html")
 
 def cabinet_results(request):
     return render(request, "cabinet/results.html")
