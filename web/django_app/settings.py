@@ -25,7 +25,7 @@ API_BASE_URL = os.getenv("API_BASE_URL", "http://0.0.0.0:8000")
 SECRET_KEY = 'django-insecure-!m-(u)b)#q!32m#-y9fad7cjis1-u#+=xnc8n#!nwdk))bx52)'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 APP_DOMAIN = os.getenv('APP_DOMAIN', 'localhost')
 
