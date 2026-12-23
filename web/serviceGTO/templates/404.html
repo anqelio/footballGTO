@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Страница не найдена · Футбольное ГТО</title>
+    <link rel="shortcut icon" href="https://center.ekb.football/wp-content/themes/barsa/assets/img/favicon.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+    <style>
+        :root {
+            --ink:#0b1220; --ink-2:#1f2937; --muted:#6b7280;
+            --line:#e5e7eb; --red:#d91e2b; --red-dark:#b8161f; --navy:#0f2a5c;
+        }
+        body {
+            font-family:'SF-Pro',system-ui,-apple-system,sans-serif;
+            color:var(--ink); background:#fff;
+            -webkit-font-smoothing:antialiased;
+        }
+        .btn {
+            display:inline-flex; align-items:center; gap:.5rem;
+            border-radius:3px; font-weight:600; font-size:15px;
+            letter-spacing:.01em; padding:.85rem 1.35rem;
+            transition:background .15s, color .15s, border-color .15s;
+            border:1px solid transparent;
+        }
+        .btn-red   { background:var(--red); color:#fff; }
+        .btn-red:hover   { background:var(--red-dark); }
+        .btn-ghost { background:transparent; color:#fff; border-color:rgba(255,255,255,.4); }
+        .btn-ghost:hover { background:rgba(255,255,255,.08); border-color:#fff; }
+        .btn svg { transition: transform .28s cubic-bezier(.77,0,.175,1); }
+        .btn:hover svg { transform: translateX(4px); }
+        .btn-ghost:hover svg { transform: none; }
+
+        .eyebrow {
+            display:inline-flex; align-items:center; gap:12px;
+            font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+            font-weight:700; color:var(--red);
+        }
+        .eyebrow::before {
+            content:''; width:22px; height:1px; background:var(--red);
+        }
+        .eyebrow-light { color:rgba(255,255,255,.65); }
+        .eyebrow-light::before { background:rgba(255,255,255,.55); }
+
+        .nav-link { color:var(--ink-2); font-size:15px; }
+        .nav-link:hover { color:var(--red); }
+
+        .site-header {
+            backdrop-filter:saturate(140%) blur(8px);
+            background:rgba(255,255,255,.92);
+        }
+        .tnum { font-variant-numeric: tabular-nums; }
+
+        /* ===== 404 hero ===== */
+        .error-hero {
+            position:relative;
+            min-height: calc(100vh - 80px);
+            display:flex; align-items:center;
+            overflow:hidden;
+            background:#0b1220;
+        }
+        .error-hero__bg { position:absolute; inset:0; z-index:0; }
+        .error-hero__bg::before {
+            content:''; position:absolute; inset:0;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(217,30,43,.22) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 85%, rgba(15,42,92,.45) 0%, transparent 55%),
+                linear-gradient(180deg,#0b1220 0%,#0b1220 65%,#060a14 100%);
+        }
+        .error-hero__grid {
+            position:absolute; inset:0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+            background-size:72px 72px;
+            -webkit-mask-image: radial-gradient(ellipse 85% 65% at 50% 45%, #000 25%, transparent 80%);
+                    mask-image: radial-gradient(ellipse 85% 65% at 50% 45%, #000 25%, transparent 80%);
+        }
+        .error-hero__deco {
+            position:absolute; inset:0; width:100%; height:100%;
+            pointer-events:none;
+        }
+        .error-hero__grain {
+            position:absolute; inset:0; opacity:.08; mix-blend-mode:overlay;
+            pointer-events:none;
+            background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+        }
+        .error-hero__mask {
+            position:absolute; inset:0;
+            background:linear-gradient(180deg,
+                rgba(8,12,22,.15) 0%,
+                rgba(8,12,22,.55) 60%,
+                rgba(8,12,22,.92) 100%);
+        }
+
+        /* Огромная цифра 404 в духе stat-num + Oswald */
+        .error-num {
+            font-family:'Oswald','SF-Pro',sans-serif;
+            font-size:clamp(120px, 22vw, 260px);
+            font-weight:700;
+            line-height:.85;
+            letter-spacing:-.045em;
+            color:#fff;
+            text-shadow: 0 8px 60px rgba(217,30,43,.45);
+        }
+        .error-num span { color:var(--red); }
+
+        /* Мобильная адаптация — заголовок не должен ломать сетку */
+        @media (max-width: 640px) {
+            .error-hero { min-height: calc(100vh - 80px); }
+            .error-num { font-size: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER (как на главной) -->
+<header class="site-header sticky top-0 z-50 border-b border-gray-200">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center justify-between h-20">
+            <a href="{% url 'index' %}" class="flex items-center gap-3">
+                <img src="{% static 'img/logo-new.png' %}"
+                     alt="Уральский Футбольный Союз"
+                     width="180" fetchpriority="high" decoding="async">
+            </a>
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="{% url 'index' %}" class="nav-link">Главная</a>
+                <a href="/results" class="nav-link">Результаты</a>
+                <a href="{% url 'index' %}#about" class="nav-link">О проекте</a>
+                <a href="{% url 'index' %}#advantages" class="nav-link">Преимущества</a>
+                <a href="{% url 'index' %}#contact" class="nav-link">Контакты</a>
+            </nav>
+            <a href="{% url 'index' %}" class="hidden lg:inline-flex btn btn-red">
+                На главную
+            </a>
+        </div>
+    </div>
+</header>
+
+<!-- 404 HERO -->
+<section class="error-hero">
+    <div class="error-hero__bg">
+        <div class="error-hero__grid"></div>
+        <svg class="error-hero__deco"
+             viewBox="0 0 1200 900"
+             preserveAspectRatio="xMidYMid slice"
+             aria-hidden="true">
+            <defs>
+                <radialGradient id="errGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%"   stop-color="#d91e2b" stop-opacity="0.22"/>
+                    <stop offset="100%" stop-color="#d91e2b" stop-opacity="0"/>
+                </radialGradient>
+            </defs>
+            <circle cx="880" cy="280" r="500" fill="url(#errGlow)"/>
+            <g fill="none" stroke="rgba(255,255,255,0.055)" stroke-width="1">
+                <circle cx="880" cy="280" r="440"/>
+                <circle cx="880" cy="280" r="330"/>
+                <circle cx="880" cy="280" r="220"/>
+                <circle cx="880" cy="280" r="110"/>
+            </g>
+            <circle cx="880" cy="280" r="7"  fill="rgba(217,30,43,0.85)"/>
+            <circle cx="880" cy="280" r="14" fill="rgba(217,30,43,0.28)"/>
+            <line x1="0" y1="280" x2="1200" y2="280"
+                  stroke="rgba(255,255,255,0.03)" stroke-width="1"
+                  stroke-dasharray="3 8"/>
+            <line x1="880" y1="0" x2="880" y2="900"
+                  stroke="rgba(255,255,255,0.03)" stroke-width="1"
+                  stroke-dasharray="3 8"/>
+        </svg>
+        <div class="error-hero__grain"></div>
+        <div class="error-hero__mask"></div>
+    </div>
+
+    <div class="relative z-10 container mx-auto px-4 py-24 text-white">
+        <div class="max-w-3xl">
+            <div class="eyebrow eyebrow-light mb-6">Ошибка 404</div>
+
+            <div class="error-num tnum">4<span>0</span>4</div>
+
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight leading-tight mt-8">
+                Страница не найдена
+            </h1>
+            <p class="text-lg text-gray-300 max-w-xl mt-5">
+                Похоже, мяч улетел за пределы поля. Такой страницы не существует
+                или она была перемещена.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-3 mt-10">
+                <a href="{% url 'index' %}" class="btn btn-red">
+                    Вернуться на главную
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              stroke-width="2"
+                              d="M5 12h14M13 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href="/results" class="btn btn-ghost">Смотреть результаты</a>
+            </div>
+
+            <div class="mt-10 pt-8 border-t border-white/10 max-w-xl">
+                <p class="text-sm text-gray-400">
+                    Нужна помощь? Позвоните нам:
+                    <a href="tel:+79089008860"
+                       class="text-white font-semibold tnum hover:text-red-400">
+                        8 (908) 900-88-60
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-gray-900 text-white py-6 text-center">
+    <div class="container mx-auto px-4">
+        <div class="text-xs text-gray-500">© 2026 Уральский Футбольный Союз</div>
+    </div>
+</footer>
+
+</body>
+</html>
