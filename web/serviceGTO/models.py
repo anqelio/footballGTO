@@ -47,6 +47,8 @@ class Player(models.Model):
     photo_url = models.CharField(
         max_length=500, blank=True, null=True, verbose_name='Фото (URL)',
     )
+    is_hidden = models.BooleanField(default=False)
+    invite_code = models.CharField(max_length=50, default=False)
 
     class Meta:
         db_table = 'players'
