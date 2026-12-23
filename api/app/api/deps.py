@@ -5,7 +5,7 @@ from sqlmodel import Session
 
 from app.db.session import get_session
 from app.models.models import Parent
-from app.core import create_token
+from app.core.create_token import SECRET_KEY, ALGORITHM
 
 security = HTTPBearer()
 
