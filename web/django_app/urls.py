@@ -14,11 +14,14 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.urls import include, path
+from django.urls import include, path, handler404
 from django.conf import settings
 from django.conf.urls.static import static
 from serviceGTO import views
+from dkango.views.default import page_not_found
 from serviceGTO.admin import custom_admin_site
+
+handler404 = 'django.views.defaults.page_not_found'
 
 urlpatterns = [
     path('admin/', custom_admin_site.urls),
