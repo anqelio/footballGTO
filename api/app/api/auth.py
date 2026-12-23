@@ -2,11 +2,20 @@ from fastapi import APIRouter, HTTPException, Depends
 from sqlmodel import Session, select
 from app.db.session import get_session 
 from app.models.models import Parent, Player, PlayerOwnership
+from app.schemas.schemas import ParentLoginRequest, ParentLoginResponse
 from app.schemas.schemas import ParentRegisterRequest, ParentRegisterResponse
 from app.core.hashing_password import get_password_hash
 from app.core.create_token import create_access_token
 
 router = APIRouter(prefix="/auth", tags=["auth"])
+
+@router.post("/login", response_model=ParentLoginResponse)
+def login_parent(data: ParentLoginRequest, session: Session = Depends(get_session)):
+    parent = session.exec(select(Parent).where(Parent.email == data.email)).first()
+    if not parent or not verify_password(data.password, parent.password_hash):
+        raise HTTPException(status_code=401, detail="Неверный email или пароль")
+    token = create_access_token({"sub": str(parent.id), "role": "parent"})
+    return ParentLoginResponse(access_token=token, parent_id=parent.id)
 
 @router.post("/register", response_model=ParentRegisterResponse)
 def register_parent(data: ParentRegisterRequest, session: Session = Depends(get_session)):
