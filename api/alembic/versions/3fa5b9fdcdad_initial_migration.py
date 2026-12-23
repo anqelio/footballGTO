@@ -27,7 +27,7 @@ def upgrade() -> None:
     op.drop_table('categoryweight')
     op.drop_table('media')
     op.drop_table('contentblock')
-    op.add_column('players', sa.Column('is_hidden', sa.Boolean(), nullable=False))
+    op.add_column('players', sa.Column('is_hidden', sa.Boolean(), nullable=False, server_default=sa.text("false")))
     op.add_column('players', sa.Column('invite_code', sqlmodel.sql.sqltypes.AutoString(length=50), nullable=True))
     op.create_unique_constraint(None, 'players', ['invite_code'])
     op.drop_constraint(op.f('results_player_id_test_id_test_date_key'), 'results', type_='unique')
