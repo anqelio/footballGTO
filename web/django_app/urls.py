@@ -18,7 +18,7 @@ from django.urls import include, path
 from django.conf import settings
 from django.conf.urls.static import static
 from serviceGTO import views
-from dkango.views.default import page_not_found
+from django.views.default import page_not_found
 from serviceGTO.admin import custom_admin_site
 
 handler404 = 'django.views.defaults.page_not_found'
